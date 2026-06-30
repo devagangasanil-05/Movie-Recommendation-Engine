@@ -1,0 +1,1286 @@
+/* ==========================================
+        CINEMATCH - MODERN UI
+==========================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top left,#1d4ed820 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed20 0%,transparent 30%),
+    linear-gradient(135deg,#020617,#08111f,#0f172a);
+
+    color:#fff;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+/* Decorative Glow */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:500px;
+
+height:500px;
+
+background:#2563eb;
+
+border-radius:50%;
+
+filter:blur(170px);
+
+opacity:.10;
+
+top:-220px;
+
+left:-220px;
+
+pointer-events:none;
+
+z-index:-5;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:450px;
+
+height:450px;
+
+background:#9333ea;
+
+border-radius:50%;
+
+filter:blur(170px);
+
+opacity:.10;
+
+bottom:-200px;
+
+right:-200px;
+
+pointer-events:none;
+
+z-index:-5;
+
+}
+
+/* ==========================================
+                LINKS
+==========================================*/
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+/* ==========================================
+                NAVBAR
+==========================================*/
+
+.navbar{
+
+position:sticky;
+
+top:0;
+
+z-index:1000;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:18px 55px;
+
+background:rgba(15,23,42,.75);
+
+backdrop-filter:blur(20px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo h2{
+
+font-size:32px;
+
+font-weight:800;
+
+margin:0;
+
+background:linear-gradient(
+90deg,
+#60a5fa,
+#8b5cf6,
+#ec4899);
+
+background-clip:text;
+-webkit-background-clip:text;
+
+color:transparent;
+-webkit-text-fill-color:transparent;
+
+}
+
+.logo span{
+
+font-size:12px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#94a3b8;
+
+}
+
+.nav-links{
+
+display:flex;
+
+align-items:center;
+
+gap:45px;
+
+}
+
+.nav-links a{
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+font-size:15px;
+
+font-weight:500;
+
+color:#e2e8f0;
+
+transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+color:#60a5fa;
+
+}
+
+.user-name{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:10px 18px;
+
+border-radius:40px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+font-weight:500;
+
+color:#e2e8f0;
+
+}
+
+/* ==========================================
+                HERO
+==========================================*/
+
+.hero{
+
+max-width:920px;
+
+margin:85px auto;
+
+text-align:center;
+
+padding:25px;
+
+}
+
+.hero-badge{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:10px;
+
+padding:10px 22px;
+
+border-radius:999px;
+
+background:rgba(59,130,246,.10);
+
+border:1px solid rgba(96,165,250,.25);
+
+color:#93c5fd;
+
+margin-bottom:28px;
+
+font-size:14px;
+
+}
+
+.hero h1{
+
+font-size:70px;
+
+line-height:1.08;
+
+font-weight:800;
+
+margin-bottom:25px;
+
+}
+
+.gradient-text{
+
+background:linear-gradient(
+90deg,
+#60a5fa,
+#8b5cf6,
+#ec4899);
+
+background-clip: text;
+color: transparent;
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.hero p{
+
+max-width:760px;
+
+margin:auto;
+
+font-size:19px;
+
+line-height:34px;
+
+color:#94a3b8;
+
+}
+
+/* ==========================================
+            SEARCH BAR
+==========================================*/
+
+.hero .input-group{
+
+margin-top:45px;
+
+border-radius:60px;
+
+overflow:hidden;
+
+box-shadow:
+0 15px 45px rgba(0,0,0,.35);
+
+}
+
+.form-control{
+
+background:#111827;
+
+border:none;
+
+color:#fff;
+
+padding:18px;
+
+font-size:17px;
+
+}
+
+.form-control::placeholder{
+
+color:#94a3b8;
+
+}
+
+.form-control:focus{
+
+background:#111827;
+
+color:white;
+
+box-shadow:none;
+
+}
+
+.input-group button{
+
+padding:0 34px;
+
+background:linear-gradient(
+135deg,
+#2563eb,
+#7c3aed);
+
+border:none;
+
+transition:.35s;
+
+}
+
+.input-group button:hover{
+
+transform:scale(1.03);
+
+background:linear-gradient(
+135deg,
+#3b82f6,
+#8b5cf6);
+
+}
+
+/* ==========================================
+            GENERAL BUTTONS
+==========================================*/
+
+.btn{
+
+border-radius:14px;
+
+font-weight:600;
+
+padding:12px 24px;
+
+transition:.35s;
+
+}
+
+.btn-primary{
+
+background:linear-gradient(
+135deg,
+#2563eb,
+#7c3aed);
+
+border:none;
+
+}
+
+.btn-primary:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 10px 25px rgba(59,130,246,.35);
+
+}
+
+.btn-outline-light{
+
+border-radius:14px;
+
+padding:12px 24px;
+
+}
+
+/* ==========================================
+            PAGE CONTAINER
+==========================================*/
+
+.container-page{
+
+    width:min(1400px,92%);
+    margin:50px auto 80px;
+
+}
+
+/* ==========================================
+            SECTION TITLES
+==========================================*/
+
+.section-title{
+
+    font-size:36px;
+    font-weight:800;
+    margin:70px 0 10px;
+
+    background:linear-gradient(
+    90deg,
+    #ffffff,
+    #cbd5e1);
+
+    background-clip: text;
+color: transparent;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+}
+
+.section-title::after{
+
+    content:"";
+
+    display:block;
+
+    width:80px;
+
+    height:4px;
+
+    margin-top:12px;
+
+    border-radius:10px;
+
+    background:linear-gradient(
+    90deg,
+    #3b82f6,
+    #8b5cf6);
+
+}
+
+/* ==========================================
+            MOVIE GRID
+==========================================*/
+
+.movies{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+
+gap:32px;
+
+margin-top:35px;
+
+}
+
+/* ==========================================
+            MOVIE CARD
+==========================================*/
+
+.movie-card{
+
+background:#111827;
+
+border-radius:22px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.06);
+
+transition:.4s;
+
+box-shadow:
+
+0 10px 30px rgba(0,0,0,.35);
+
+position:relative;
+
+}
+
+.movie-card:hover{
+
+transform:
+
+translateY(-12px)
+
+scale(1.02);
+
+box-shadow:
+
+0 25px 50px rgba(0,0,0,.5);
+
+border-color:
+
+rgba(96,165,250,.25);
+
+}
+
+/* Blue glow */
+
+.movie-card::before{
+
+content:"";
+
+position:absolute;
+
+left:-30%;
+
+top:-30%;
+
+width:220px;
+
+height:220px;
+
+background:#3b82f6;
+
+filter:blur(100px);
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.movie-card:hover::before{
+
+opacity:.18;
+
+}
+
+.movie-card img{
+
+width:100%;
+
+height:360px;
+
+object-fit:cover;
+
+transition:.45s;
+
+}
+
+.movie-card:hover img{
+
+transform:scale(1.06);
+
+}
+
+.movie-card-body{
+
+padding:20px;
+
+position:relative;
+
+z-index:5;
+
+}
+
+.movie-card h4{
+
+font-size:20px;
+
+font-weight:700;
+
+margin-bottom:12px;
+
+line-height:1.35;
+
+}
+
+.movie-card p{
+
+color:#94a3b8;
+
+font-size:14px;
+
+margin-bottom:8px;
+
+}
+
+.movie-card button{
+
+margin-top:18px;
+
+width:100%;
+
+}
+
+/* ==========================================
+            RATING
+==========================================*/
+
+.rating{
+
+display:inline-flex;
+
+align-items:center;
+
+gap:8px;
+
+padding:7px 14px;
+
+background:rgba(250,204,21,.10);
+
+border:1px solid rgba(250,204,21,.25);
+
+border-radius:50px;
+
+color:#facc15;
+
+font-weight:600;
+
+margin-bottom:12px;
+
+}
+
+/* ==========================================
+            MOVIE DETAILS
+==========================================*/
+
+.details-section{
+
+margin-top:45px;
+
+padding:40px;
+
+border-radius:28px;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+rgba(30,41,59,.92),
+
+rgba(17,24,39,.92)
+
+);
+
+border:1px solid rgba(255,255,255,.06);
+
+box-shadow:
+
+0 20px 50px rgba(0,0,0,.35);
+
+}
+
+.details-section img{
+
+border-radius:20px;
+
+box-shadow:
+
+0 20px 45px rgba(0,0,0,.45);
+
+}
+
+.details-section h1{
+
+font-size:56px;
+
+font-weight:800;
+
+margin-bottom:18px;
+
+line-height:1.1;
+
+}
+
+.movie-meta{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin:20px 0;
+
+}
+
+.meta-box{
+
+padding:10px 18px;
+
+background:#1e293b;
+
+border-radius:14px;
+
+color:#cbd5e1;
+
+font-size:14px;
+
+}
+
+.overview{
+
+margin-top:28px;
+
+font-size:17px;
+
+line-height:1.9;
+
+color:#d1d5db;
+
+}
+
+.action-buttons{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-top:35px;
+
+}
+
+/* ==========================================
+            WATCHLIST
+==========================================*/
+
+.watch-item{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:22px;
+
+background:#111827;
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,.05);
+
+transition:.35s;
+
+}
+
+.watch-item:hover{
+
+transform:translateY(-5px);
+
+background:#172036;
+
+}
+
+/* ==========================================
+            EMPTY ALERT
+==========================================*/
+
+.alert{
+
+border-radius:18px;
+
+padding:20px;
+
+font-size:16px;
+
+background:#111827;
+
+border:1px solid rgba(255,255,255,.06);
+
+color:#cbd5e1;
+
+}
+
+/* ==========================================
+            SEARCH RESULTS TITLE
+==========================================*/
+
+.search-heading{
+
+font-size:52px;
+
+font-weight:800;
+
+margin-bottom:12px;
+
+}
+
+.search-sub{
+
+color:#94a3b8;
+
+font-size:18px;
+
+margin-bottom:40px;
+
+}
+
+/* ==========================================
+            IMAGE SHADOW
+==========================================*/
+
+.movie-card img,
+.details-section img{
+
+box-shadow:
+
+0 15px 40px rgba(0,0,0,.35);
+
+}
+
+/* ==================================================
+                LOGIN & SIGNUP
+================================================== */
+
+.login-page{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+padding:40px;
+
+}
+
+.glass-card{
+
+width:100%;
+
+max-width:480px;
+
+padding:45px;
+
+border-radius:28px;
+
+background:rgba(17,24,39,.82);
+
+backdrop-filter:blur(22px);
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+
+0 25px 60px rgba(0,0,0,.45);
+
+transition:.35s;
+
+}
+
+.glass-card:hover{
+
+transform:translateY(-6px);
+
+}
+
+.brand-icon{
+
+font-size:70px;
+
+margin-bottom:18px;
+
+background:linear-gradient(
+
+135deg,
+
+#60a5fa,
+
+#8b5cf6,
+
+#ec4899
+
+);
+
+background-clip: text;
+color: transparent;
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.brand-name{
+
+font-size:44px;
+
+font-weight:800;
+
+background:linear-gradient(
+
+90deg,
+
+#ffffff,
+
+#60a5fa,
+
+#8b5cf6
+
+);
+
+background-clip: text;
+color: transparent;
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+margin-bottom:10px;
+
+}
+
+.glass-card p{
+
+color:#94a3b8;
+
+font-size:15px;
+
+margin-bottom:25px;
+
+}
+
+.glass-card label{
+
+font-weight:500;
+
+margin-bottom:8px;
+
+color:#e5e7eb;
+
+}
+
+.glass-card .form-control{
+
+height:55px;
+
+border-radius:14px;
+
+}
+
+.glass-card .btn{
+
+height:55px;
+
+font-size:17px;
+
+}
+
+/* ==================================================
+                FOOTER TEXT
+================================================== */
+
+.bottom-text{
+
+text-align:center;
+
+margin-top:28px;
+
+font-size:15px;
+
+color:#94a3b8;
+
+}
+
+.bottom-text a{
+
+color:#60a5fa;
+
+font-weight:600;
+
+}
+
+.bottom-text a:hover{
+
+color:#8b5cf6;
+
+}
+
+/* ==================================================
+                BUTTON EFFECTS
+================================================== */
+
+button{
+
+transition:
+
+.35s ease;
+
+}
+
+button:hover{
+
+transform:
+
+translateY(-2px);
+
+}
+
+/* ==================================================
+                SCROLLBAR
+================================================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#020617;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#3b82f6,
+
+#8b5cf6
+
+);
+
+border-radius:20px;
+
+}
+
+/* ==================================================
+                ANIMATIONS
+================================================== */
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+}
+
+.hero,
+.movie-card,
+.details-section,
+.glass-card{
+
+animation:
+
+fadeUp .8s ease;
+
+}
+
+/* ==================================================
+                RESPONSIVE
+================================================== */
+
+@media(max-width:992px){
+
+.navbar{
+
+padding:18px 25px;
+
+}
+
+.hero h1{
+
+font-size:54px;
+
+}
+
+.details-section h1{
+
+font-size:42px;
+
+}
+
+.movies{
+
+grid-template-columns:
+
+repeat(auto-fill,minmax(220px,1fr));
+
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+.nav-links{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.hero{
+
+margin-top:60px;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.hero p{
+
+font-size:16px;
+
+line-height:28px;
+
+}
+
+.section-title{
+
+font-size:30px;
+
+}
+
+.movie-card img{
+
+height:320px;
+
+}
+
+.details-section{
+
+padding:25px;
+
+}
+
+.details-section h1{
+
+font-size:34px;
+
+}
+
+.action-buttons{
+
+flex-direction:column;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.hero h1{
+
+font-size:34px;
+
+}
+
+.hero p{
+
+font-size:15px;
+
+}
+
+.brand-name{
+
+font-size:34px;
+
+}
+
+.glass-card{
+
+padding:30px;
+
+}
+
+.movies{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+.rating-badge{
+
+display:inline-block;
+
+padding:6px 12px;
+
+border-radius:30px;
+
+background:linear-gradient(90deg,#f59e0b,#f97316);
+
+color:white;
+
+font-size:13px;
+
+font-weight:700;
+
+margin-bottom:12px;
+
+}
+
+.movie-date{
+
+color:#94a3b8;
+
+font-size:14px;
+
+margin-bottom:15px;
+
+}
+
+.movie-card h4{
+
+font-size:20px;
+
+font-weight:700;
+
+line-height:1.4;
+
+min-height:56px;
+
+}

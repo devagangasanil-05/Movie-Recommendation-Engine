@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CineMatch | Movie Details</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container-page">
+
+    <!-- Movie Details -->
+
+    <div class="row align-items-center mb-5">
+
+        <div class="col-lg-4">
+
+            <img
+            src="{{ movie.poster if movie.poster else 'https://placehold.co/500x750?text=No+Poster' }}"
+            class="img-fluid rounded shadow-lg"
+            alt="{{ movie.title }}">
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <h1 class="mb-3">{{ movie.title }}</h1>
+
+            <p>
+
+                <i class="fa-solid fa-star text-warning"></i>
+
+                <strong>{{ movie.rating }}/10</strong>
+
+            </p>
+
+            <p>
+
+                <strong>Genres:</strong>
+
+                {{ movie.genres }}
+
+            </p>
+
+            <p>
+
+                <strong>Runtime:</strong>
+
+                {{ movie.runtime }} mins
+
+            </p>
+
+            <p>
+
+                <strong>Release Date:</strong>
+
+                {{ movie.release }}
+
+            </p>
+
+            <p class="mt-4">
+
+                {{ movie.overview }}
+
+            </p>
+
+            <a
+            href="{{ movie.trailer }}"
+            target="_blank">
+
+                <button class="btn btn-danger">
+
+                    <i class="fa-brands fa-youtube"></i>
+
+                    Watch Trailer
+
+                </button>
+
+            </a>
+
+            <a
+            href="/add_to_watchlist/{{ movie.title }}">
+
+                <button class="btn btn-primary ms-2">
+
+                    <i class="fa-solid fa-bookmark"></i>
+
+                    Add to Watchlist
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Recommendations -->
+
+    <h2 class="section-title">
+
+        Recommended For You
+
+    </h2>
+
+    <div class="movies">
+
+        {% for rec in recommendations %}
+
+        <div class="movie-card">
+
+    <img src="{{ rec.poster }}" alt="{{ rec.title }}">
+
+    <div class="movie-card-body">
+
+        <div class="rating-badge">
+            ⭐ {{ rec.rating }}
+        </div>
+
+        <h4>{{ rec.title }}</h4>
+
+        <p class="movie-date">
+            {{ rec.release }}
+        </p>
+
+        <a href="/add_to_watchlist/{{ rec.title }}">
+            <button class="btn btn-primary w-100">
+                <i class="fa-solid fa-bookmark"></i>
+                Add to Watchlist
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Franchise -->
+
+    {% if franchise %}
+
+    <h2 class="section-title">
+
+        Movie Collection
+
+    </h2>
+
+    <div class="movies">
+
+        {% for film in franchise %}
+
+        <div class="movie-card">
+
+            <img src="{{ film.poster }}">
+
+            <div class="movie-card-body">
+
+                <h4>{{ film.title }}</h4>
+
+                <p>{{ film.release }}</p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- Similar -->
+
+    {% if similar %}
+
+    <h2 class="section-title">
+
+        Similar Movies
+
+    </h2>
+
+    <div class="movies">
+
+        {% for sim in similar %}
+
+        <div class="movie-card">
+
+            <img src="{{ sim.poster }}">
+
+            <div class="movie-card-body">
+
+                <h4>{{ sim.title }}</h4>
+
+                <p>
+
+                    <i class="fa-solid fa-star text-warning"></i>
+
+                    {{ sim.rating }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="text-center my-5">
+
+        <a href="/dashboard">
+
+            <button class="btn btn-primary px-5">
+
+                Back to Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

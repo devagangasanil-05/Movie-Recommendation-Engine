@@ -1,0 +1,42 @@
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div>
+
+            <h2>CineMatch</h2>
+
+            <span>Movie Discovery</span>
+
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/dashboard">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="/watchlist">
+            <i class="fa-solid fa-bookmark"></i>
+            Watchlist
+        </a>
+
+        <a href="/logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <div class="user-name">
+
+        <i class="fa-solid fa-user"></i>
+
+        {{ session["name"] }}
+
+    </div>
+
+</nav>
