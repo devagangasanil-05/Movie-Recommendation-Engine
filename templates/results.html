@@ -110,56 +110,76 @@ href="{{ url_for('static', filename='css/style.css') }}">
 
                 </button>
 
+            <!-- Explicit Rating Widget -->
+<div class="card bg-dark text-light p-3 my-4 border-secondary">
+    <h5 class="mb-3"><i class="fa-solid fa-star text-warning"></i> Rate This Movie</h5>
+    <form action="/rate_movie" method="POST" class="d-flex align-items-center gap-3">
+        <input type="hidden" name="movie_id" value="{{ movie.id }}">
+        <input type="hidden" name="movie_title" value="{{ movie.title }}">
+        
+        <select name="rating" class="form-select bg-secondary text-light border-0 w-auto">
+            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+            <option value="3">⭐⭐⭐ (3/5)</option>
+            <option value="2">⭐⭐ (2/5)</option>
+            <option value="1">⭐ (1/5)</option>
+        </select>
+        
+        <button type="submit" class="btn btn-warning fw-bold px-4">Submit Rating</button>
+    </form>
+</div>
+
             </a>
 
         </div>
 
     </div>
 
-    <!-- Recommendations -->
+   <!-- Recommendations -->
 
     <h2 class="section-title">
-
         Recommended For You
-
     </h2>
 
     <div class="movies">
-
         {% for rec in recommendations %}
-
         <div class="movie-card">
+            <!-- Wrap poster in a link to view this recommendation's details -->
+            <a href="/recommend/{{ rec.id }}/{{ rec.title }}">
+                <img src="{{ rec.poster }}" alt="{{ rec.title }}">
+            </a>
+            <div class="movie-card-body">
 
-    <img src="{{ rec.poster }}" alt="{{ rec.title }}">
+                <div class="rating-badge">
+                    ⭐ {{ rec.rating }}
+                </div>
 
-    <div class="movie-card-body">
+                <h4>
+                    <a href="/recommend/{{ rec.id }}/{{ rec.title }}" class="text-white text-decoration-none">
+                        {{ rec.title }}
+                    </a>
+                </h4>
 
-        <div class="rating-badge">
-            ⭐ {{ rec.rating }}
-        </div>
+                <p class="movie-date">
+                    {{ rec.release }}
+                </p>
 
-        <h4>{{ rec.title }}</h4>
+                <!-- Button to view details instead of just adding to watchlist -->
+                <a href="/recommend/{{ rec.id }}/{{ rec.title }}" class="btn btn-primary w-100 mb-2">
+                    View Details
+                </a>
 
-        <p class="movie-date">
-            {{ rec.release }}
-        </p>
+                <a href="/add_to_watchlist/{{ rec.title }}">
+                    <button class="btn btn-outline-light w-100 btn-sm">
+                        <i class="fa-solid fa-bookmark"></i>
+                        Add to Watchlist
+                    </button>
+                </a>
 
-        <a href="/add_to_watchlist/{{ rec.title }}">
-            <button class="btn btn-primary w-100">
-                <i class="fa-solid fa-bookmark"></i>
-                Add to Watchlist
-            </button>
-        </a>
-
-    </div>
-
-</div>
-
-        </div>
-
+            </div>
+        </div> <!-- Closes .movie-card -->
         {% endfor %}
-
-    </div>
+    </div> <!-- Closes .movies grid container -->
 
     <!-- Franchise -->
 
@@ -253,6 +273,34 @@ href="{{ url_for('static', filename='css/style.css') }}">
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
+<script>
+    let startTime = new Date().getTime();
+    let trailerClicks = 0;
+
+    // Track trailer button clicks
+    document.getElementById('trailer-btn')?.addEventListener('click', function() {
+        trailerClicks += 1;
+    });
+
+    // Send data back to Flask when leaving the page
+    window.addEventListener('beforeunload', function() {
+        let endTime = new Date().getTime();
+        let timeSpentSeconds = (endTime - startTime) / 1000;
+        
+        let payload = JSON.stringify({
+            movie_id: "{{ movie.id }}",
+            time_spent: timeSpentSeconds,
+            total_duration: 120,
+            rewinds: trailerClicks
+        });
+
+        // Use Blob to explicitly set Content-Type header to application/json
+        let blob = new Blob([payload], { type: 'application/json' });
+        navigator.sendBeacon('/log_interaction', blob);
+    });
+</script>
+
 </body>
 
 </html>
+

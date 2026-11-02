@@ -1,20 +1,14 @@
 <nav class="navbar">
 
     <div class="logo">
-
         <div>
-
             <h2>CineMatch</h2>
-
             <span>Movie Discovery</span>
-
         </div>
-
     </div>
 
     <div class="nav-links">
-
-        <a href="/dashboard">
+        <a href="/">
             <i class="fa-solid fa-house"></i>
             Home
         </a>
@@ -28,15 +22,11 @@
             <i class="fa-solid fa-right-from-bracket"></i>
             Logout
         </a>
-
     </div>
 
     <div class="user-name">
-
         <i class="fa-solid fa-user"></i>
-
-        {{ session["name"] }}
-
+        {{ session.get('name', 'User') }}
     </div>
 
 </nav>
